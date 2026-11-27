@@ -21,3 +21,10 @@ async function createAndBroadcastTypecast(event) {`;
   fs.writeFileSync(p,s);
 }
 console.log('Edge SunHi patch ready');
+
+// Register the isolated preview independently of the live TTS patch.
+s = fs.readFileSync(p,'utf8');
+if (!s.includes('// PRIVATE_TTS_PREVIEW_V1')) {
+  s = "import { registerTtsPreview } from './tts-preview.js';\n" + s + "\n// PRIVATE_TTS_PREVIEW_V1\nregisterTtsPreview(app);\n";
+  fs.writeFileSync(p,s);
+}
